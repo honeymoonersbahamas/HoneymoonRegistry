@@ -131,7 +131,7 @@ export default function Login() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-primary text-primary-foreground font-semibold"
+                  className="w-full font-semibold bg-[#8B0000] text-[#fcfcfc]"
                   data-testid="button-sign-in"
                 >
                   {isLoading ? "Signing In..." : "Sign In"}
