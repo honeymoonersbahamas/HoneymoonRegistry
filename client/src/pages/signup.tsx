@@ -180,7 +180,7 @@ export default function Signup() {
               <div className="mt-6 text-center">
                 <p className="text-muted-foreground">
                   Already have an account?{" "}
-                  <Link href="/login" className="text-primary hover:underline">
+                  <Link href="/login" className="hover:underline text-[#8B0000]">
                     Sign in
                   </Link>
                 </p>
