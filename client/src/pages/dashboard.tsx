@@ -347,7 +347,7 @@ export default function Dashboard() {
                                 <span className="text-muted-foreground">
                                   Raised: ${(item.raisedAmount || 0).toLocaleString()}
                                 </span>
-                                <span className="font-medium text-primary">
+                                <span className="font-medium text-[#8B0000]">
                                   {item.fundedPercentage || 0}% funded
                                 </span>
                               </div>
