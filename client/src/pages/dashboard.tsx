@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ProgressBar } from "@/components/ProgressBar";
 import { WishlistForm } from "@/components/WishlistForm";
@@ -296,41 +297,64 @@ export default function Dashboard() {
                         </div>
                       ) : (
                         items.map((item: any) => (
-                          <div key={item.id} className="flex items-center space-x-4 p-4 border border-border rounded-lg">
-                            {item.image_url && (
-                              <img
-                                src={item.image_url}
-                                alt={item.title}
-                                className="w-20 h-20 object-cover rounded-lg"
-                              />
-                            )}
-                            <div className="flex-1">
-                              <h4 className="font-semibold">{item.title}</h4>
-                              <p className="text-sm text-muted-foreground">{item.description}</p>
-                              <p className="text-primary font-semibold">${parseFloat(item.price).toLocaleString()}</p>
+                          <div key={item.id} className="p-4 border border-border rounded-lg">
+                            <div className="flex items-start space-x-4 mb-3">
+                              {item.image_url && (
+                                <img
+                                  src={item.image_url}
+                                  alt={item.title}
+                                  className="w-20 h-20 object-cover rounded-lg"
+                                />
+                              )}
+                              <div className="flex-1">
+                                <h4 className="font-semibold">{item.title}</h4>
+                                <p className="text-sm text-muted-foreground mb-2">{item.description}</p>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-primary font-semibold">
+                                    ${parseFloat(item.price).toLocaleString()}
+                                  </span>
+                                  <div className="flex items-center space-x-2">
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => {
+                                        setEditingItem(item);
+                                        setSelectedWishlistId(wishlist.id);
+                                        setShowItemForm(true);
+                                      }}
+                                      data-testid={`button-edit-item-${item.id}`}
+                                    >
+                                      <i className="fas fa-edit"></i>
+                                    </Button>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => handleDeleteItem(item.id)}
+                                      className="text-destructive hover:text-destructive/80"
+                                      data-testid={`button-delete-item-${item.id}`}
+                                    >
+                                      <i className="fas fa-trash"></i>
+                                    </Button>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
-                            <div className="flex items-center space-x-2">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => {
-                                  setEditingItem(item);
-                                  setSelectedWishlistId(wishlist.id);
-                                  setShowItemForm(true);
-                                }}
-                                data-testid={`button-edit-item-${item.id}`}
-                              >
-                                <i className="fas fa-edit"></i>
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => handleDeleteItem(item.id)}
-                                className="text-destructive hover:text-destructive/80"
-                                data-testid={`button-delete-item-${item.id}`}
-                              >
-                                <i className="fas fa-trash"></i>
-                              </Button>
+                            
+                            {/* Item Progress Bar */}
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-muted-foreground">
+                                  Raised: ${(item.raisedAmount || 0).toLocaleString()}
+                                </span>
+                                <span className="font-medium text-primary">
+                                  {item.fundedPercentage || 0}% funded
+                                </span>
+                              </div>
+                              <Progress 
+                                value={item.fundedPercentage || 0} 
+                                className="h-2"
+                                data-testid={`progress-item-${item.id}`}
+                              />
                             </div>
                           </div>
                         ))

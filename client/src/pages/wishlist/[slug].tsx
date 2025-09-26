@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useRoute, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 import { ProgressBar } from "@/components/ProgressBar";
 import { ContributionForm } from "@/components/ContributionForm";
 
@@ -150,6 +151,24 @@ export default function PublicWishlist() {
                   <CardContent className="p-6">
                     <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
                     <p className="text-muted-foreground mb-4">{item.description}</p>
+                    
+                    {/* Item Progress Bar */}
+                    <div className="space-y-3 mb-4">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-muted-foreground">
+                          ${(item.raisedAmount || 0).toLocaleString()} raised
+                        </span>
+                        <span className="font-medium text-primary">
+                          {item.fundedPercentage || 0}% funded
+                        </span>
+                      </div>
+                      <Progress 
+                        value={item.fundedPercentage || 0} 
+                        className="h-2"
+                        data-testid={`progress-item-${item.id}`}
+                      />
+                    </div>
+                    
                     <div className="flex items-center justify-between">
                       <span className="text-2xl font-bold text-primary">
                         ${parseFloat(item.price).toLocaleString()}

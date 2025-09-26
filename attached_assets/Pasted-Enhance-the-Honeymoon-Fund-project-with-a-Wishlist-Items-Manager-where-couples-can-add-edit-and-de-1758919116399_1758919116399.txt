@@ -1,0 +1,50 @@
+Enhance the Honeymoon Fund project with a Wishlist Items Manager where couples can add, edit, and delete specific items (plane tickets, hotels, food, experiences, etc.) from their dashboard. Each item should track contributions and display a progress bar on the public wishlist page.
+1. Database
+Ensure a wishlist_items table exists with fields:
+id (uuid, primary key)
+wishlist_id (uuid, reference to wishlists)
+title (text) — e.g., “Flight to Paris”
+description (text)
+price (numeric) — target funding amount
+image_url (text)
+created_at (timestamp)
+Update the contributions table to optionally include wishlist_item_id (reference).
+2. Backend API
+Add endpoints:
+POST /api/wishlists/:wishlistId/items → Add item
+GET /api/wishlists/:wishlistId/items → List items
+PUT /api/items/:itemId → Update item
+DELETE /api/items/:itemId → Remove item
+When a guest contributes, allow them to select an item. Save the wishlist_item_id in contributions.
+API should calculate itemRaisedAmount = sum of contributions for that item.
+3. Dashboard (Private for Couples)
+Add Wishlist Items Manager section.
+Show a table/grid of items:
+Image, title, description, price, and total raised for that item.
+Buttons: Add Item, Edit, Delete.
+Add “Add New Item” form with fields: title, description, price, image upload.
+4. Public Wishlist Page (Sharable)
+Show items in card/grid layout with:
+Image, title, description, price.
+A progress bar showing funds raised vs. item price.
+Example: “$800 of $1200 funded — 67% complete.”
+Contribute button next to each item → opens donation flow.
+5. Totals & Progress
+Keep existing overall totals for the wishlist:
+Total Goal (sum of item prices OR couple’s set goal).
+Total Raised (sum of contributions).
+Funded Percentage (overall).
+Each item now also has its own raised/goal percentage shown with a progress bar.
+6. UX Notes
+If no items exist yet, show a placeholder:
+“No items yet — add your honeymoon dreams!”
+Use shadcn/ui components (Card, Progress, Button, Input).
+Contributions tied to an item should increase both the item’s progress bar and the overall wishlist totals.
+7. Test Case
+Log in → Dashboard → Add 3 items (e.g., Flight $1200, Hotel $2000, Dinner $300).
+Public wishlist shows each item with progress bar = 0% initially.
+Guest contributes $800 to “Flight” → Flight card now shows:
+“$800 of $1200 funded (67%)”
+Progress bar fills to 67%.
+Overall totals update: $800 raised of $3500 goal = 22%.
+Dashboard reflects updated totals and item-level contributions.

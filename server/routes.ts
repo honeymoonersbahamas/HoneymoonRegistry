@@ -188,7 +188,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Wishlist not found" });
       }
       
-      const items = await storage.getWishlistItems(wishlist.id);
+      const items = await storage.getWishlistItemsWithRaisedAmounts(wishlist.id);
       const recentContributions = await storage.getRecentContributions(wishlist.id);
       
       res.json({
@@ -293,7 +293,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Wishlist items routes
   app.get("/api/wishlists/:id/items", async (req, res) => {
     try {
-      const items = await storage.getWishlistItems(req.params.id);
+      const items = await storage.getWishlistItemsWithRaisedAmounts(req.params.id);
       res.json(items);
     } catch (error: any) {
       res.status(500).json({ error: error.message });

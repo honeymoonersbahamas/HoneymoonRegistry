@@ -40,6 +40,7 @@ export interface IStorage {
   
   // Wishlist Items
   getWishlistItems(wishlistId: string): Promise<WishlistItem[]>;
+  getWishlistItemsWithRaisedAmounts(wishlistId: string): Promise<(WishlistItem & { raisedAmount: number, fundedPercentage: number })[]>;
   createWishlistItem(item: InsertWishlistItem & { wishlist_id: string }): Promise<WishlistItem>;
   updateWishlistItem(id: string, updates: Partial<InsertWishlistItem>): Promise<WishlistItem | undefined>;
   deleteWishlistItem(id: string): Promise<void>;
@@ -118,6 +119,36 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(wishlist_items)
       .where(eq(wishlist_items.wishlist_id, wishlistId))
       .orderBy(desc(wishlist_items.created_at));
+  }
+
+  async getWishlistItemsWithRaisedAmounts(wishlistId: string): Promise<(WishlistItem & { raisedAmount: number, fundedPercentage: number })[]> {
+    const items = await db.select().from(wishlist_items)
+      .where(eq(wishlist_items.wishlist_id, wishlistId))
+      .orderBy(desc(wishlist_items.created_at));
+
+    // Calculate raised amounts for each item
+    const itemsWithRaised = await Promise.all(items.map(async (item) => {
+      const contributionsResult = await db.select({
+        total: sum(contributions.amount)
+      })
+      .from(contributions)
+      .where(and(
+        eq(contributions.wishlist_item_id, item.id),
+        eq(contributions.payment_status, "completed")
+      ));
+
+      const raisedAmount = parseFloat(contributionsResult[0]?.total || "0");
+      const itemPrice = parseFloat(item.price);
+      const fundedPercentage = itemPrice > 0 ? Math.round((raisedAmount / itemPrice) * 100) : 0;
+
+      return {
+        ...item,
+        raisedAmount,
+        fundedPercentage
+      };
+    }));
+
+    return itemsWithRaised;
   }
 
   async createWishlistItem(item: InsertWishlistItem & { wishlist_id: string }): Promise<WishlistItem> {
