@@ -61,6 +61,8 @@ export const insertWishlistSchema = createInsertSchema(wishlists).omit({
   created_at: true,
 }).extend({
   goal_amount: z.string().transform(val => parseFloat(val)),
+  story: z.string().optional().or(z.literal("")).transform(val => val || null),
+  hero_image_url: z.string().optional().or(z.literal("")).transform(val => val || null),
 });
 
 export const insertWishlistItemSchema = createInsertSchema(wishlist_items).omit({

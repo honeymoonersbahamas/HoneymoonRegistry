@@ -14,9 +14,11 @@ import type { UploadResult } from "@uppy/core";
 
 const wishlistSchema = z.object({
   title: z.string().min(1, "Title is required"),
-  story: z.string().optional(),
-  goal_amount: z.string().min(1, "Goal amount is required"),
-  hero_image_url: z.string().optional(),
+  story: z.string().optional().or(z.literal("")),
+  goal_amount: z.string().min(1, "Goal amount is required").refine((val) => !isNaN(Number(val)) && Number(val) > 0, {
+    message: "Goal amount must be a valid positive number"
+  }),
+  hero_image_url: z.string().optional().or(z.literal("")),
 });
 
 type WishlistFormData = z.infer<typeof wishlistSchema>;
