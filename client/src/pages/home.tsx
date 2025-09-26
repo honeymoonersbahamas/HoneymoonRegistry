@@ -83,7 +83,7 @@ export default function Home() {
                 data-testid="input-search-fund"
               />
             </div>
-            <Button className="bg-secondary text-secondary-foreground" data-testid="button-search">
+            <Button className="text-secondary-foreground bg-[#8B0000] pt-[5px] pb-[5px]" data-testid="button-search">
               <i className="fas fa-search mr-2"></i>Search
             </Button>
           </div>
