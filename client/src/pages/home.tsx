@@ -67,41 +67,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How It Works */}
-      <section id="how-it-works" className="py-20 bg-muted/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">How Honeymooners Works</h3>
-            <p className="text-xl text-muted-foreground">Three simple steps to fund your dream honeymoon</p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-8 bg-card rounded-xl shadow-sm">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                <i className="fas fa-edit text-2xl text-primary-foreground"></i>
-              </div>
-              <h4 className="text-xl font-semibold mb-4">Create Your Fund</h4>
-              <p className="text-muted-foreground">Set up your beautiful fund page with your story, photos, and honeymoon wishlist items</p>
-            </div>
-            
-            <div className="text-center p-8 bg-card rounded-xl shadow-sm">
-              <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
-                <i className="fas fa-share-alt text-2xl text-secondary-foreground"></i>
-              </div>
-              <h4 className="text-xl font-semibold mb-4">Share With Loved Ones</h4>
-              <p className="text-muted-foreground">Share your unique link or QR code with friends and family via social media, email, or wedding invites</p>
-            </div>
-            
-            <div className="text-center p-8 bg-card rounded-xl shadow-sm">
-              <div className="w-16 h-16 bg-chart-1 rounded-full flex items-center justify-center mx-auto mb-6">
-                <i className="fas fa-gift text-2xl text-white"></i>
-              </div>
-              <h4 className="text-xl font-semibold mb-4">Receive Contributions</h4>
-              <p className="text-muted-foreground">Watch your honeymoon fund grow as guests contribute to your experiences through secure payments</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* Find a Fund Search */}
       <section id="find-fund" className="py-20 bg-card">
