@@ -56,7 +56,7 @@ export default function Home() {
             </Link>
             <Button 
               variant="outline" 
-              className="border-2 border-white text-white px-8 py-4 text-lg font-semibold hover:bg-white hover:text-foreground"
+              className="border-2 border-white px-8 py-4 text-lg font-semibold hover:bg-white hover:text-foreground text-[#8B0000]"
               data-testid="button-find-fund"
             >
               Find a Fund
