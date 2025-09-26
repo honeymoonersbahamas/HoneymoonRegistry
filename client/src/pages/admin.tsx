@@ -142,7 +142,7 @@ export default function Admin() {
               <span className="ml-4 font-medium">Admin Panel</span>
             </div>
             <Link href="/dashboard">
-              <Button variant="outline" data-testid="button-back-dashboard">
+              <Button variant="outline" className="bg-[#8B0000] text-[#ffffff]" data-testid="button-back-dashboard">
                 <i className="fas fa-arrow-left mr-2"></i>Back to Dashboard
               </Button>
             </Link>
