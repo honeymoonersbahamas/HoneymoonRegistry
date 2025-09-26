@@ -242,7 +242,7 @@ export default function Dashboard() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-6">
-                      <h3 className="text-xl font-semibold">Your Honeymoon Fund</h3>
+                      <h3 className="text-xl font-semibold">Tell Us Your Story</h3>
                       <Button
                         variant="outline"
                         onClick={() => {
