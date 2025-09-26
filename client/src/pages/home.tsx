@@ -49,7 +49,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href="/signup">
               <Button 
-                className="bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold"
+                className="px-8 py-4 text-lg font-semibold bg-[#8B0000] text-[#ffffff]"
                 data-testid="button-create-fund"
               >
                 Create Your Fund
