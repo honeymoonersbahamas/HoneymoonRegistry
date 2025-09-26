@@ -311,7 +311,7 @@ export default function Dashboard() {
                                 <h4 className="font-semibold">{item.title}</h4>
                                 <p className="text-sm text-muted-foreground mb-2">{item.description}</p>
                                 <div className="flex items-center justify-between">
-                                  <span className="text-primary font-semibold">
+                                  <span className="font-semibold text-[#8B0000]">
                                     ${parseFloat(item.price).toLocaleString()}
                                   </span>
                                   <div className="flex items-center space-x-2">
