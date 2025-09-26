@@ -283,6 +283,7 @@ export default function Dashboard() {
                           setEditingItem(null);
                           setShowItemForm(true);
                         }}
+                        className="bg-[#8B0000] text-[#fffcfc]"
                         data-testid="button-add-item"
                       >
                         <i className="fas fa-plus mr-2"></i>Add Experience
