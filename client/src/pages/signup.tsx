@@ -170,7 +170,7 @@ export default function Signup() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-primary text-primary-foreground font-semibold"
+                  className="w-full bg-[#8B0000] text-[#ffffff] font-semibold"
                   data-testid="button-create-account"
                 >
                   {isLoading ? "Creating Account..." : "Create Account"}
