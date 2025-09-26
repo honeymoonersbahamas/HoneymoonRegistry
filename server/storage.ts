@@ -33,7 +33,8 @@ export interface IStorage {
   getWishlistById(id: string): Promise<Wishlist | undefined>;
   getWishlistBySlug(slug: string): Promise<Wishlist | undefined>;
   getWishlistsByUserId(userId: string): Promise<Wishlist[]>;
-  createWishlist(wishlist: InsertWishlist & { owner_user_id: string }): Promise<Wishlist>;
+  checkSlugExists(slug: string): Promise<boolean>;
+  createWishlist(wishlist: InsertWishlist & { owner_user_id: string, slug: string }): Promise<Wishlist>;
   updateWishlist(id: string, updates: Partial<InsertWishlist>): Promise<Wishlist | undefined>;
   updateWishlistRaisedAmount(id: string, amount: number): Promise<void>;
   
@@ -84,7 +85,12 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(wishlists).where(eq(wishlists.owner_user_id, userId));
   }
 
-  async createWishlist(wishlist: InsertWishlist & { owner_user_id: string }): Promise<Wishlist> {
+  async checkSlugExists(slug: string): Promise<boolean> {
+    const result = await db.select().from(wishlists).where(eq(wishlists.slug, slug)).limit(1);
+    return result.length > 0;
+  }
+
+  async createWishlist(wishlist: InsertWishlist & { owner_user_id: string, slug: string }): Promise<Wishlist> {
     const result = await db.insert(wishlists).values({
       ...wishlist,
       goal_amount: wishlist.goal_amount.toString()

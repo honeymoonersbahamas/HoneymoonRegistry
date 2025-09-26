@@ -57,6 +57,7 @@ export const insertUserSchema = createInsertSchema(users).omit({
 export const insertWishlistSchema = createInsertSchema(wishlists).omit({
   id: true,
   owner_user_id: true,
+  slug: true, // Omit slug since it will be auto-generated
   raised_amount: true,
   created_at: true,
 }).extend({

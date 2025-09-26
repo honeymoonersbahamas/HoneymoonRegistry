@@ -206,11 +206,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const data = insertWishlistSchema.parse(req.body);
       
-      // Generate slug from title
-      const slug = data.title.toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '')
-        + '-' + Math.random().toString(36).substr(2, 6);
+      // Generate unique slug from title
+      const generateSlugFromTitle = (title: string): string => {
+        return title.toLowerCase()
+          .replace(/[^a-z0-9\s]/g, '') // Remove special characters except spaces
+          .replace(/\s+/g, '-') // Replace spaces with hyphens
+          .replace(/-+/g, '-') // Replace multiple hyphens with single
+          .replace(/^-|-$/g, ''); // Remove leading/trailing hyphens
+      };
+
+      const generateUniqueSlug = async (baseSlug: string): Promise<string> => {
+        let uniqueSlug = baseSlug;
+        let counter = 0;
+        
+        while (await storage.checkSlugExists(uniqueSlug)) {
+          counter++;
+          uniqueSlug = `${baseSlug}-${counter}`;
+        }
+        
+        return uniqueSlug;
+      };
+
+      const baseSlug = generateSlugFromTitle(data.title);
+      const slug = await generateUniqueSlug(baseSlug);
       
       const wishlist = await storage.createWishlist({
         ...data,
