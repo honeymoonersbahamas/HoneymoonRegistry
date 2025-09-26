@@ -17,7 +17,7 @@ if (!STRIPE_ENABLED) {
 }
 
 const stripe = STRIPE_ENABLED ? new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2024-06-20",
+  apiVersion: "2025-01-27.acacia",
 }) : null;
 
 // Session middleware for simple auth
@@ -174,7 +174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Wishlist routes
   app.get("/api/wishlists", requireAuth, async (req, res) => {
     try {
-      const wishlists = await storage.getWishlistsByUserId(req.session.userId);
+      const wishlists = await storage.getWishlistsByUserId(req.session!.userId!);
       res.json(wishlists);
     } catch (error: any) {
       res.status(500).json({ error: error.message });
@@ -233,7 +233,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const wishlist = await storage.createWishlist({
         ...data,
         slug,
-        owner_user_id: req.session.userId
+        owner_user_id: req.session!.userId!
       });
       
       res.json(wishlist);
@@ -352,8 +352,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const data = insertContributionSchema.parse(req.body);
       const contribution = await storage.createContribution({
-        ...data,
-        payment_status: "pending"
+        ...data
       });
       
       res.json(contribution);
@@ -367,6 +366,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { amount, contributionId } = req.body;
       
+      if (!stripe) {
+        return res.status(500).json({ error: "Stripe not configured" });
+      }
       const paymentIntent = await stripe.paymentIntents.create({
         amount: Math.round(amount * 100), // Convert to cents
         currency: "usd",
@@ -383,6 +385,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Stripe webhook
   app.post("/api/webhooks/stripe", express.raw({ type: 'application/json' }), async (req, res) => {
+    if (!stripe) {
+      return res.status(500).json({ error: "Stripe not configured" });
+    }
+    
     const sig = req.headers['stripe-signature'] as string;
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
     
