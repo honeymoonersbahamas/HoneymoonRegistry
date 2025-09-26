@@ -1,4 +1,4 @@
-# HoneyFund - Honeymoon Fund App
+# Honeymooners - Honeymoon Fund App
 
 A production-ready Honeyfund-style web application that allows couples to create beautiful fund pages where friends and family can contribute to their honeymoon experiences through secure payments.
 

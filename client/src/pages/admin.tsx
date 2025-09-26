@@ -135,7 +135,7 @@ export default function Admin() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <Link href="/" className="flex items-center">
-                <h1 className="text-2xl font-serif font-bold text-primary">HoneyFund</h1>
+                <h1 className="text-2xl font-serif font-bold text-primary">Honeymooners</h1>
                 <i className="fas fa-heart text-primary ml-2"></i>
               </Link>
               <span className="ml-4 text-muted-foreground">|</span>

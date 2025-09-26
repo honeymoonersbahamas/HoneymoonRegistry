@@ -111,7 +111,7 @@ export default function Dashboard() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <Link href="/" className="flex items-center">
-                <h1 className="text-2xl font-serif font-bold text-primary">HoneyFund</h1>
+                <h1 className="text-2xl font-serif font-bold text-primary">Honeymooners</h1>
                 <i className="fas fa-heart text-primary ml-2"></i>
               </Link>
               <span className="ml-4 text-muted-foreground">|</span>
@@ -276,7 +276,7 @@ export default function Dashboard() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-6">
-                      <h3 className="text-xl font-semibold">Honeymoon Experiences</h3>
+                      <h3 className="text-xl font-semibold">Honeymoon Wishlist</h3>
                       <Button
                         onClick={() => {
                           setSelectedWishlistId(wishlist.id);

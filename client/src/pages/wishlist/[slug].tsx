@@ -60,7 +60,7 @@ export default function PublicWishlist() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <Link href="/" className="flex items-center cursor-pointer">
-              <h1 className="text-2xl font-serif font-bold text-primary">HoneyFund</h1>
+              <h1 className="text-2xl font-serif font-bold text-primary">Honeymooners</h1>
               <i className="fas fa-heart text-primary ml-2"></i>
             </Link>
           </div>
@@ -134,7 +134,7 @@ export default function PublicWishlist() {
         <section className="py-16 bg-muted/30">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-serif font-bold mb-4">Honeymoon Experiences</h2>
+              <h2 className="text-3xl font-serif font-bold mb-4">Honeymoon Wishlist</h2>
               <p className="text-xl text-muted-foreground">Help us create unforgettable memories</p>
             </div>
             
@@ -239,7 +239,7 @@ export default function PublicWishlist() {
               className="bg-[#1da1f2] text-white px-6 py-3"
               onClick={() => {
                 const url = window.location.href;
-                const text = `Check out ${wishlist.title} on HoneyFund!`;
+                const text = `Check out ${wishlist.title} on Honeymooners!`;
                 window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
               }}
               data-testid="button-share-twitter"
