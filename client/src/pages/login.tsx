@@ -123,7 +123,7 @@ export default function Login() {
                       Remember me
                     </Label>
                   </div>
-                  <a href="#" className="text-sm text-primary hover:underline">
+                  <a href="#" className="text-sm hover:underline text-[#8B0000]">
                     Forgot password?
                   </a>
                 </div>
