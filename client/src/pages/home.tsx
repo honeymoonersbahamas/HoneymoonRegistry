@@ -17,7 +17,7 @@ export default function Home() {
               <a href="#find-fund" className="text-muted-foreground hover:text-foreground transition-colors">Find a Fund</a>
               <Link href="/login" className="text-muted-foreground hover:text-foreground transition-colors">Log In</Link>
               <Link href="/signup">
-                <Button className="bg-primary text-primary-foreground" data-testid="button-get-started">
+                <Button className="bg-[#8B0000] text-[#ffffff]" data-testid="button-get-started">
                   Get Started
                 </Button>
               </Link>
