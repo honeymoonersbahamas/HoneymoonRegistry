@@ -239,7 +239,7 @@ export default function Admin() {
               </SelectContent>
             </Select>
           </div>
-          <Button onClick={handleExportCSV} data-testid="button-export-csv">
+          <Button onClick={handleExportCSV} className="bg-[#8B0000] text-[#ffffff]" data-testid="button-export-csv">
             <i className="fas fa-download mr-2"></i>Export CSV
           </Button>
         </div>
