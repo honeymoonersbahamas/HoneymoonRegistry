@@ -158,7 +158,7 @@ export default function Signup() {
                     data-testid="checkbox-terms"
                   />
                   <Label htmlFor="acceptTerms" className="text-sm text-muted-foreground">
-                    I agree to the <a href="#" className="text-primary hover:underline">Terms of Service</a> and <a href="#" className="text-primary hover:underline">Privacy Policy</a>
+                    I agree to the <a href="#" className="hover:underline text-[#8B0000]">Terms of Service</a> and <a href="#" className="text-primary hover:underline">Privacy Policy</a>
                   </Label>
                 </div>
                 {form.formState.errors.acceptTerms && (
