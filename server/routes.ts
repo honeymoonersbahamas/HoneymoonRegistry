@@ -4,6 +4,7 @@ import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import bcrypt from "bcryptjs";
 import session from "express-session";
+import qrcode from "qrcode";
 import { storage } from "./storage";
 import { insertUserSchema, insertWishlistSchema, insertWishlistItemSchema, insertContributionSchema } from "@shared/schema";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
@@ -235,6 +236,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(wishlist);
     } catch (error: any) {
       res.status(400).json({ error: error.message });
+    }
+  });
+
+  // QR Code generation route
+  app.get("/api/wishlist/:slug/qr-code", async (req, res) => {
+    try {
+      const { slug } = req.params;
+      
+      // Verify wishlist exists
+      const wishlist = await storage.getWishlistBySlug(slug);
+      if (!wishlist) {
+        return res.status(404).json({ error: "Wishlist not found" });
+      }
+      
+      // Generate the full URL for the wishlist
+      const baseUrl = process.env.NODE_ENV === 'production' 
+        ? `https://${req.get('host')}`
+        : `http://${req.get('host')}`;
+      const wishlistUrl = `${baseUrl}/wishlist/${slug}`;
+      
+      // Generate QR code as data URL
+      const qrCodeDataUrl = await qrcode.toDataURL(wishlistUrl, {
+        width: 256,
+        margin: 2,
+        color: {
+          dark: '#000000',
+          light: '#FFFFFF'
+        }
+      });
+      
+      res.json({ qrCode: qrCodeDataUrl });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
     }
   });
 

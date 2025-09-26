@@ -18,6 +18,11 @@ export default function PublicWishlist() {
     enabled: !!slug,
   });
 
+  const { data: qrCodeData } = useQuery({
+    queryKey: ["/api/wishlist", slug, "qr-code"],
+    enabled: !!slug,
+  });
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -237,7 +242,16 @@ export default function PublicWishlist() {
           {/* QR Code placeholder */}
           <div className="inline-block p-6 bg-card rounded-xl shadow-sm">
             <div className="w-32 h-32 bg-muted rounded-lg flex items-center justify-center mx-auto mb-4">
-              <i className="fas fa-qrcode text-4xl text-muted-foreground"></i>
+              {qrCodeData?.qrCode ? (
+                <img 
+                  src={qrCodeData.qrCode} 
+                  alt="QR Code for wishlist" 
+                  className="w-full h-full object-contain rounded-lg"
+                  data-testid="qr-code-image"
+                />
+              ) : (
+                <i className="fas fa-qrcode text-4xl text-muted-foreground"></i>
+              )}
             </div>
             <p className="text-sm text-muted-foreground">Scan to view fund</p>
           </div>
