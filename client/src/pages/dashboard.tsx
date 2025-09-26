@@ -441,7 +441,7 @@ export default function Dashboard() {
                           />
                           <Button
                             onClick={handleCopyUrl}
-                            className="rounded-l-none"
+                            className="bg-[#8B0000] text-primary-foreground rounded-l-none"
                             data-testid="button-copy-url-input"
                           >
                             <i className="fas fa-copy"></i>
