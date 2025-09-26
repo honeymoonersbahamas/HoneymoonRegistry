@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ProgressBar } from "@/components/ProgressBar";
 import { WishlistForm } from "@/components/WishlistForm";
 import { ItemForm } from "@/components/ItemForm";
@@ -442,6 +442,12 @@ export default function Dashboard() {
       {/* Dialogs */}
       <Dialog open={showWishlistForm} onOpenChange={setShowWishlistForm}>
         <DialogContent className="max-w-3xl">
+          <DialogTitle>
+            {editingWishlist ? 'Edit Wishlist' : 'Create New Wishlist'}
+          </DialogTitle>
+          <DialogDescription>
+            {editingWishlist ? 'Make changes to your wishlist details' : 'Create a beautiful wishlist for your honeymoon fund'}
+          </DialogDescription>
           <WishlistForm
             onSuccess={() => {
               setShowWishlistForm(false);
@@ -456,6 +462,12 @@ export default function Dashboard() {
 
       <Dialog open={showItemForm} onOpenChange={setShowItemForm}>
         <DialogContent>
+          <DialogTitle>
+            {editingItem ? 'Edit Item' : 'Add New Item'}
+          </DialogTitle>
+          <DialogDescription>
+            {editingItem ? 'Update the details for this wishlist item' : 'Add a new item to your wishlist'}
+          </DialogDescription>
           <ItemForm
             wishlistId={selectedWishlistId}
             onSuccess={() => {
