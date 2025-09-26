@@ -14,7 +14,6 @@ export default function Home() {
               <i className="fas fa-heart text-primary ml-2"></i>
             </div>
             <div className="hidden md:flex items-center space-x-8">
-              <a href="#how-it-works" className="text-muted-foreground hover:text-foreground transition-colors">How It Works</a>
               <a href="#find-fund" className="text-muted-foreground hover:text-foreground transition-colors">Find a Fund</a>
               <Link href="/login" className="text-muted-foreground hover:text-foreground transition-colors">Log In</Link>
               <Link href="/signup">
