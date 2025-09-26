@@ -120,7 +120,7 @@ export default function Dashboard() {
             <div className="flex items-center space-x-4">
               {wishlist && (
                 <Link href={`/wishlist/${wishlist.slug}`}>
-                  <Button variant="outline" data-testid="button-view-public">
+                  <Button variant="outline" className="bg-[#8B0000] text-[#ffffff]" data-testid="button-view-public">
                     <i className="fas fa-external-link-alt mr-2"></i>View Public Page
                   </Button>
                 </Link>
