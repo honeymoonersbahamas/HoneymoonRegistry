@@ -1,0 +1,99 @@
+Build, Deploy & Deliver a Honeymooners Fund App (Embed-ready for Wix)
+Goal: Build a Honeyfund-style Honeymooners web app (no wedding registry — only honeymoon fund pages) that is production-ready, deployed to Vercel, and embed-ready in Wix (no iframe refusal errors). The client is non-technical and wants a delivered URL they can embed in Wix without coding.
+High-level requirements (must be implemented):
+Full user accounts (signup / login) and secure auth. Users redirected to dashboard after login.
+Dashboard for each user (couple) where they can:
+Create and manage a single Wishlist (couple page).
+Add / edit / delete Wishlist Items (fields: title, description, price, image).
+View totals: goal amount, raised amount, funded percentage (calculated).
+See list of individual Contributions (donations) with donor name, amount, date.
+Public Wishlist page (URL slug) for each couple:
+Displays hero image, story, items, goal, raised, percent.
+Shareable URL and QR-code.
+Contributors (guests) can submit contributions (name + amount). For MVP accept offline/pledge or integrated Stripe Checkout — see payments section.
+Data storage: use Supabase (preferred) or Postgres if Supabase not available. Use Supabase Auth for simplicity and security.
+Payments: integrate Stripe Checkout as primary option for real money. If Stripe is not available in region, provide PayPal option. For now, Stripe integration must be included, with webhook handling to mark contributions as paid and update raised_amount.
+Deploy the final app to Vercel (production URL). Ensure all security headers are configured so the app can be embedded in an iFrame: X-Frame-Options: ALLOWALL (or appropriate CSP frame-ancestors allowing the Wix domain). DO NOT rely on Replit live URL for embedding.
+Provide a non-technical README with deployment details, how to embed in Wix, and credentials.
+Deliverables (must be returned when finished):
+Production URL (Vercel): https://<project>.vercel.app
+One example public wishlist URL for testing
+Admin / test user credentials (email + password)
+Step-by-step embed instructions for Wix (exact URL to paste)
+A short video (or a sequence of screenshots) showing: sign up → create wishlist → add items → public page → donate (test payment flow)
+A small admin page to view all contributions and export CSV.
+Technical stack (required)
+Frontend: Next.js (recommended) or React with client-side routing.
+Backend: Next.js API routes / Node + Express if preferred.
+Auth & DB: Supabase (Auth + Postgres + Storage). If Supabase not acceptable, use Postgres + JWT.
+File Storage: Supabase Storage (for images).
+Payments: Stripe Checkout + webhook endpoint to mark contributions as paid and update totals.
+Hosting/Deploy: Vercel (connect to GitHub repo created by Replit).
+CI / Repo: Create GitHub repository and push code.
+Database schema (minimum)
+users (id, email, name, created_at)
+wishlists (id, owner_user_id, slug, title, story, hero_image_url, goal_amount, raised_amount, currency, created_at)
+wishlist_items (id, wishlist_id, title, description, price, image_url, created_at)
+contributions (id, wishlist_id, wishlist_item_id nullable, donor_name, donor_email nullable, amount, currency, payment_provider, payment_status, provider_id, created_at)
+API endpoints (examples)
+POST /api/auth/signup, POST /api/auth/login (handled by Supabase if used)
+GET /api/wishlist/:slug (public)
+POST /api/wishlists (auth)
+POST /api/wishlists/:id/items (auth)
+POST /api/contributions/create-session (creates Stripe Checkout session)
+POST /api/webhooks/stripe (verifies webhook & updates DB)
+Must-have UI pages
+Public homepage (short explainer + Find a wishlist/search)
+Signup/Login pages (Supabase UI or custom)
+User Dashboard (after login) with:
+Create/Edit Wishlist form
+Item list with Add/Edit/Delete
+Totals panel: Goal | Raised | Funded %
+Contributions list (with export CSV)
+Public Wishlist page (clean, shareable)
+Admin panel (simple) to list contributions and wishlists
+Security & iFrame embedding
+Ensure server sets X-Frame-Options and Content-Security-Policy to allow embedding on https://*.wixsite.com and https://www.wix.com OR set X-Frame-Options: ALLOWALL. (Prefer CSP frame-ancestors: include Wix domains.)
+Explain exact header rules in README and implement them in Next.js config or server middleware.
+Ensure webhooks validate Stripe signatures.
+UX notes
+Non-technical user flow: Signup → Dashboard → Create wishlist (title, goal, hero image) → Add items → Share public URL → Guests donate via Stripe.
+Provide helpful default copy and placeholder images so the site looks production-ready at first load.
+Provide simple success pages after payments and email confirmations (optional: use SendGrid).
+Important: Non-coder deliverable requirements
+When finished, the project should include a clear README that instructs a non-technical person how to:
+Use the site (signup, create wishlist, add items)
+Embed the wishlist page in Wix (exact steps—Add → Embed → Website → paste Vercel URL)
+Where to view contributions and export them
+How to change admin credentials or contact you (the dev) for support
+Environment variables (to be created by Replit/Vercel)
+SUPABASE_URL, SUPABASE_KEY (or DB connection string)
+STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET
+JWT_SECRET (if not using Supabase)
+NEXT_PUBLIC_BASE_URL (the Vercel URL)
+Include a .env.example file.
+Acceptance Tests (what “done” looks like)
+I can sign up, confirm I’m redirected to a dashboard immediately after login.
+I can create a wishlist, add three items (title, description, price, image).
+The public wishlist page displays items, shows goal, shows raised (start 0), and shows percent.
+I can click “Contribute”, go through Stripe Checkout test mode, and after payment the public page updates raised_amount and percent.
+I can embed https://<project>.vercel.app/wishlist/<slug> inside a Wix page using Wix’s Embed → Website, and it loads without Replit refuses to connect or any iframe error.
+Developer provides final Vercel URL, admin/test credentials, README, and short demo (screenshots or screencap).
+Extra (nice-to-have)
+QR-code generator for each wishlist share link
+Anonymous donation option
+Donation receipt email (SendGrid)
+CSV export for contributions
+Short screencast walkthrough (mp4 or animated GIF)
+Tone for Replit AI / developer
+Build production-ready, testable, and deployable app.
+Prioritize stability & embedding behavior.
+Do not deliver code that requires manual, technical merging or editing to enable auth — everything should be configured and runnable.
+Push to GitHub and connect to Vercel for deployment; provide the live URL and explain how to embed in Wix.
+When finished, deliver:
+Vercel production URL
+Demo user credentials (email/password)
+One example wishlist URL
+README with non-technical embed instructions (exact steps)
+Exportable Admin CSV for contributions
+Screenshot/video proof of sign up → create wishlist → add items → public page → successful (test) payment and updated totals
