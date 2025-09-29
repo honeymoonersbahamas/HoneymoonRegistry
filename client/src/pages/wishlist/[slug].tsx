@@ -80,6 +80,20 @@ export default function PublicWishlist() {
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/50"></div>
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white">
+          {/* Couple's Profile Image */}
+          {wishlist.user?.profile_image_url && (
+            <div className="mb-8 flex justify-center">
+              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white/90 shadow-xl bg-white">
+                <img
+                  src={wishlist.user.profile_image_url}
+                  alt={`${wishlist.user.name} profile`}
+                  className="w-full h-full object-cover"
+                  data-testid="img-couple-profile"
+                />
+              </div>
+            </div>
+          )}
+          
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-6" data-testid="text-wishlist-title">
             {wishlist.title}
           </h1>

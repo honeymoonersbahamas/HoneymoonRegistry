@@ -210,7 +210,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(401).json({ error: "User not found" });
     }
     
-    res.json({ user: { id: user.id, email: user.email, name: user.name } });
+    res.json({ user: { id: user.id, email: user.email, name: user.name, profile_image_url: user.profile_image_url } });
   });
 
   // Wishlist routes
@@ -230,11 +230,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Wishlist not found" });
       }
       
+      // Fetch the user/owner information including profile image
+      const user = await storage.getUserById(wishlist.owner_user_id);
+      
       const items = await storage.getWishlistItemsWithRaisedAmounts(wishlist.id);
       const recentContributions = await storage.getRecentContributions(wishlist.id);
       
       res.json({
-        wishlist,
+        wishlist: {
+          ...wishlist,
+          user: user ? {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            profile_image_url: user.profile_image_url
+          } : null
+        },
         items,
         recentContributions,
         fundedPercentage: Math.round((parseFloat(wishlist.raised_amount) / parseFloat(wishlist.goal_amount)) * 100)
