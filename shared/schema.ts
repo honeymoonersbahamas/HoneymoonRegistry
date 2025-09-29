@@ -18,7 +18,6 @@ export const wishlists = pgTable("wishlists", {
   slug: varchar("slug", { length: 100 }).unique().notNull(),
   title: text("title").notNull(),
   story: text("story"),
-  hero_image_url: text("hero_image_url"),
   goal_amount: numeric("goal_amount", { precision: 10, scale: 2 }).notNull(),
   raised_amount: numeric("raised_amount", { precision: 10, scale: 2 }).default("0").notNull(),
   currency: varchar("currency", { length: 3 }).default("USD").notNull(),
@@ -64,7 +63,6 @@ export const insertWishlistSchema = createInsertSchema(wishlists).omit({
 }).extend({
   goal_amount: z.string().transform(val => parseFloat(val)),
   story: z.string().optional().or(z.literal("")).transform(val => val || null),
-  hero_image_url: z.string().optional().or(z.literal("")).transform(val => val || null),
 });
 
 export const insertWishlistItemSchema = createInsertSchema(wishlist_items).omit({
