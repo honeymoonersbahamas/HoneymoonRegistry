@@ -7,10 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ObjectUploader } from "@/components/ObjectUploader";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import type { UploadResult } from "@uppy/core";
 
 const wishlistSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -18,7 +16,6 @@ const wishlistSchema = z.object({
   goal_amount: z.string().min(1, "Goal amount is required").refine((val) => !isNaN(Number(val)) && Number(val) > 0, {
     message: "Goal amount must be a valid positive number"
   }),
-  hero_image_url: z.string().optional().or(z.literal("")),
 });
 
 type WishlistFormData = z.infer<typeof wishlistSchema>;
@@ -31,7 +28,6 @@ interface WishlistFormProps {
 
 export function WishlistForm({ onSuccess, initialData, wishlistId }: WishlistFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [heroImageUrl, setHeroImageUrl] = useState(initialData?.hero_image_url || "");
   const { toast } = useToast();
 
   const form = useForm<WishlistFormData>({
@@ -40,28 +36,9 @@ export function WishlistForm({ onSuccess, initialData, wishlistId }: WishlistFor
       title: initialData?.title || "",
       story: initialData?.story || "",
       goal_amount: initialData?.goal_amount || "",
-      hero_image_url: initialData?.hero_image_url || "",
     },
   });
 
-  const handleImageUpload = async () => {
-    const response = await fetch("/api/objects/upload", { method: "POST" });
-    const { uploadURL } = await response.json();
-    return { method: "PUT" as const, url: uploadURL };
-  };
-
-  const handleImageComplete = (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
-    if (result.successful && result.successful.length > 0) {
-      const uploadedFile = result.successful[0];
-      const imageUrl = uploadedFile.uploadURL;
-      setHeroImageUrl(imageUrl);
-      form.setValue("hero_image_url", imageUrl);
-      toast({
-        title: "Image uploaded successfully",
-        description: "Your hero image has been uploaded.",
-      });
-    }
-  };
 
   const onSubmit = async (data: WishlistFormData) => {
     setIsSubmitting(true);
@@ -69,7 +46,7 @@ export function WishlistForm({ onSuccess, initialData, wishlistId }: WishlistFor
       const method = wishlistId ? "PUT" : "POST";
       const url = wishlistId ? `/api/wishlists/${wishlistId}` : "/api/wishlists";
       
-      await apiRequest(method, url, { ...data, hero_image_url: heroImageUrl });
+      await apiRequest(method, url, data);
       
       toast({
         title: "Success",
@@ -140,30 +117,6 @@ export function WishlistForm({ onSuccess, initialData, wishlistId }: WishlistFor
             )}
           </div>
 
-          <div>
-            <Label>Hero Image</Label>
-            {heroImageUrl && (
-              <div className="mb-4">
-                <img
-                  src={heroImageUrl}
-                  alt="Hero preview"
-                  className="w-full h-48 object-cover rounded-lg"
-                />
-              </div>
-            )}
-            <ObjectUploader
-              maxNumberOfFiles={1}
-              maxFileSize={10485760}
-              onGetUploadParameters={handleImageUpload}
-              onComplete={handleImageComplete}
-              data-testid="button-upload-hero"
-            >
-              <div className="flex items-center gap-2">
-                <i className="fas fa-image"></i>
-                <span>{heroImageUrl ? "Change Hero Image" : "Upload Hero Image"}</span>
-              </div>
-            </ObjectUploader>
-          </div>
 
           <div className="flex gap-4">
             <Button

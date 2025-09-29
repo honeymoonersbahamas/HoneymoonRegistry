@@ -295,13 +295,6 @@ export default function Dashboard() {
                     
                     {/* Wishlist Preview */}
                     <div className="border border-border rounded-lg p-4 bg-muted/20">
-                      {wishlist.hero_image_url && (
-                        <img
-                          src={wishlist.hero_image_url}
-                          alt="Wishlist hero"
-                          className="w-full h-48 object-cover rounded-lg mb-4"
-                        />
-                      )}
                       <h4 className="text-lg font-semibold mb-2">{wishlist.title}</h4>
                       <p className="text-muted-foreground text-sm line-clamp-3">
                         {wishlist.story}
