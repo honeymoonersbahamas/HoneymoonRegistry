@@ -28,6 +28,7 @@ export interface IStorage {
   getUserById(id: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUserProfileImage(id: string, profileImageUrl: string): Promise<User | undefined>;
   
   // Wishlists
   getWishlistById(id: string): Promise<Wishlist | undefined>;
@@ -68,6 +69,11 @@ export class DatabaseStorage implements IStorage {
 
   async createUser(user: InsertUser): Promise<User> {
     const result = await db.insert(users).values(user).returning();
+    return result[0];
+  }
+
+  async updateUserProfileImage(id: string, profileImageUrl: string): Promise<User | undefined> {
+    const result = await db.update(users).set({ profile_image_url: profileImageUrl }).where(eq(users.id, id)).returning();
     return result[0];
   }
 

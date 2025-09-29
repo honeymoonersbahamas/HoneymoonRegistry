@@ -8,6 +8,7 @@ export const users = pgTable("users", {
   email: text("email").notNull().unique(),
   name: text("name").notNull(),
   password: text("password").notNull(),
+  profile_image_url: text("profile_image_url"),
   created_at: timestamp("created_at").default(sql`now()`).notNull(),
 });
 

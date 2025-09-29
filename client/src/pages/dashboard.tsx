@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } 
 import { ProgressBar } from "@/components/ProgressBar";
 import { WishlistForm } from "@/components/WishlistForm";
 import { ItemForm } from "@/components/ItemForm";
+import { ObjectUploader } from "@/components/ObjectUploader";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -75,6 +76,43 @@ export default function Dashboard() {
   const handleDeleteItem = (itemId: string) => {
     if (confirm("Are you sure you want to delete this item?")) {
       deleteItemMutation.mutate(itemId);
+    }
+  };
+
+  // Profile image upload handlers
+  const handleGetProfileImageUploadURL = async () => {
+    const response = await apiRequest("POST", "/api/users/profile-image/upload-url");
+    return {
+      method: "PUT" as const,
+      url: response.uploadURL,
+    };
+  };
+
+  const handleProfileImageUploadComplete = async (result: any) => {
+    try {
+      const uploadedFile = result.successful[0];
+      if (!uploadedFile) {
+        throw new Error("No file was uploaded");
+      }
+
+      // Update user profile with the new image URL
+      await apiRequest("PUT", "/api/users/profile-image", {
+        profileImageURL: uploadedFile.uploadURL,
+      });
+
+      // Refresh user data
+      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+      
+      toast({
+        title: "Profile image updated!",
+        description: "Your profile image has been successfully updated.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Upload failed",
+        description: error.message || "Failed to update profile image",
+        variant: "destructive",
+      });
     }
   };
 
@@ -367,6 +405,45 @@ export default function Dashboard() {
 
               {/* Sidebar */}
               <div className="space-y-6">
+                {/* Profile Image */}
+                <Card>
+                  <CardContent className="p-6">
+                    <h3 className="text-lg font-semibold mb-4">Your Profile</h3>
+                    <div className="flex flex-col items-center space-y-4">
+                      <div className="relative">
+                        <div className="w-20 h-20 rounded-full overflow-hidden bg-muted border-4 border-border">
+                          {user.profile_image_url ? (
+                            <img
+                              src={user.profile_image_url}
+                              alt={`${user.name} profile`}
+                              className="w-full h-full object-cover"
+                              data-testid="img-profile-current"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-pink-100 to-red-100">
+                              <i className="fas fa-heart text-2xl text-[#8B0000]"></i>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="text-center">
+                        <p className="font-medium text-sm">{user.name}</p>
+                        <p className="text-xs text-muted-foreground">{user.email}</p>
+                      </div>
+                      <ObjectUploader
+                        maxNumberOfFiles={1}
+                        maxFileSize={5242880} // 5MB for profile images
+                        onGetUploadParameters={handleGetProfileImageUploadURL}
+                        onComplete={handleProfileImageUploadComplete}
+                        buttonClassName="bg-[#8B0000] text-white text-sm w-full"
+                      >
+                        <i className="fas fa-camera mr-2"></i>
+                        {user.profile_image_url ? "Update Photo" : "Upload Photo"}
+                      </ObjectUploader>
+                    </div>
+                  </CardContent>
+                </Card>
+
                 {/* Quick Actions */}
                 <Card>
                   <CardContent className="p-6">
