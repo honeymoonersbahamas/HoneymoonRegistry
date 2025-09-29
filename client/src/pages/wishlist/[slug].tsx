@@ -67,44 +67,40 @@ export default function PublicWishlist() {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section 
-        className="relative" 
-        style={{
-          backgroundImage: wishlist.hero_image_url 
-            ? `url(${wishlist.hero_image_url})`
-            : 'url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=800)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/50"></div>
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white">
-          {/* Couple's Profile Image */}
-          {wishlist.user?.profile_image_url && (
-            <div className="mb-8 flex justify-center">
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white/90 shadow-xl bg-white">
+      {/* Profile Header Section */}
+      <section className="py-16 bg-background">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Profile Image */}
+          <div className="mb-8 flex justify-center">
+            <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl bg-gradient-to-br from-pink-100 to-red-100">
+              {wishlist.user?.profile_image_url ? (
                 <img
                   src={wishlist.user.profile_image_url}
                   alt={`${wishlist.user.name} profile`}
                   className="w-full h-full object-cover"
                   data-testid="img-couple-profile"
                 />
-              </div>
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <i className="fas fa-heart text-6xl text-[#8B0000]"></i>
+                </div>
+              )}
             </div>
-          )}
+          </div>
           
-          <h1 className="text-4xl md:text-5xl font-serif font-bold mb-6" data-testid="text-wishlist-title">
+          {/* Wishlist Title */}
+          <h1 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-foreground" data-testid="text-wishlist-title">
             {wishlist.title}
           </h1>
+          
           {wishlist.story && (
-            <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto" data-testid="text-wishlist-story">
+            <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto" data-testid="text-wishlist-story">
               {wishlist.story}
             </p>
           )}
           
           {/* Progress Section */}
-          <div className="bg-white/95 text-foreground p-8 rounded-xl max-w-2xl mx-auto shadow-xl">
+          <div className="bg-card border border-border p-8 rounded-xl max-w-2xl mx-auto shadow-lg">
             <div className="grid grid-cols-3 gap-6 mb-6">
               <div className="text-center">
                 <p className="text-2xl md:text-3xl font-bold text-chart-1" data-testid="text-raised-amount">
@@ -113,7 +109,7 @@ export default function PublicWishlist() {
                 <p className="text-sm text-muted-foreground">Raised</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl md:text-3xl font-bold" data-testid="text-goal-amount">
+                <p className="text-2xl md:text-3xl font-bold text-foreground" data-testid="text-goal-amount">
                   ${parseFloat(wishlist.goal_amount).toLocaleString()}
                 </p>
                 <p className="text-sm text-muted-foreground">Goal</p>
@@ -134,7 +130,7 @@ export default function PublicWishlist() {
             
             <Button
               onClick={() => handleContribute()}
-              className="w-full bg-primary text-primary-foreground py-4 text-lg font-semibold"
+              className="w-full bg-[#8B0000] text-white py-4 text-lg font-semibold hover:bg-[#8B0000]/90"
               data-testid="button-contribute-main"
             >
               <i className="fas fa-heart mr-2"></i>Contribute to Our Honeymoon
